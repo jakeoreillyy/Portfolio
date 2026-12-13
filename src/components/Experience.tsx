@@ -32,13 +32,15 @@ const jobs: Job[] = [
     role: "Founder Programme Participant",
     org: "Hatch105",
     date: "May 2026",
-    description: "Founder accelerator. Built ClearStep, an AI-powered analytics tool for online stores.",
+    description:
+      "Founder accelerator. Built ClearStep, an AI-powered analytics tool for online stores.",
   },
   {
     role: "SWE Insight Programme",
     org: "Bank of America",
     date: "Apr 2026",
-    description: "Built secure financial software for a banking application, placing 1st of 4 teams.",
+    description:
+      "Built secure financial software for a banking application, placing 1st of 4 teams.",
   },
 ];
 

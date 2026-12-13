@@ -57,7 +57,9 @@ export function Typewriter() {
           <span className="caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-code-text" />
         </span>
       </span>
-      <span className="sr-only">computer science student, software engineer, and backend engineer</span>
+      <span className="sr-only">
+        computer science student, software engineer, and backend engineer
+      </span>
     </span>
   );
 }

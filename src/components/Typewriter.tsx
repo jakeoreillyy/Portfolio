@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../lib/prefersReducedMotion";
 
-const words = ["computer science student", "software engineer", "ai engineer"];
+const words = ["computer science student", "software engineer", "backend engineer"];
 
 const TYPE_SPEED = 85;
 const DELETE_SPEED = 40;
@@ -57,7 +57,9 @@ export function Typewriter() {
           <span className="caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-code-text" />
         </span>
       </span>
-      <span className="sr-only">Computer science student, software engineer, and AI engineer</span>
+      <span className="sr-only">
+        computer science student, software engineer, and backend engineer
+      </span>
     </span>
   );
 }

@@ -21,6 +21,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     ogDescription:
       "Computer science student and software engineer in Dublin. Projects, experience, and how to get in touch.",
   },
+  "/resume": {
+    title: "Resume | Jake O'Reilly, Software Engineer in Dublin",
+    description:
+      "Resume of Jake O'Reilly, a software engineer based in Dublin, Ireland: education, experience, projects, and technical skills. View it here or download the PDF.",
+    ogTitle: "Resume | Jake O'Reilly",
+    ogDescription:
+      "Education, experience, projects, and technical skills of Jake O'Reilly, software engineer in Dublin.",
+  },
   "/contact": {
     title: "Contact | Jake O'Reilly, Software Engineer in Dublin",
     description:

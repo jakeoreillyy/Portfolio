@@ -16,10 +16,11 @@ const YEARS = Array.from(
 
 const modules = [
   "Data Structures & Algorithms",
-  "Generative AI Programming",
+  "Operating Systems",
   "Databases",
+  "Cloud Computing",
+  "Client-server Programming",
   "Object-Oriented Programming",
-  "Data Analysis",
 ];
 
 function yearOfStudy(now: Date) {

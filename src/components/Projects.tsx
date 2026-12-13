@@ -72,15 +72,29 @@ export function Projects() {
 
         <div className="grid gap-8 xl:h-[24rem] xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
           <div key={project.id} className="swap-in relative h-56 overflow-hidden xl:h-full">
-            {project.image && (
+            {project.images.length === 1 ? (
               <img
-                src={project.image.src}
-                alt={project.image.alt}
-                width={project.image.width}
-                height={project.image.height}
+                src={project.images[0].src}
+                alt={project.images[0].alt}
+                width={project.images[0].width}
+                height={project.images[0].height}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-contain"
               />
+            ) : (
+              <div className="absolute inset-0 grid grid-cols-3 grid-rows-[minmax(0,1fr)] gap-3">
+                {project.images.map((img) => (
+                  <img
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                ))}
+              </div>
             )}
           </div>
 

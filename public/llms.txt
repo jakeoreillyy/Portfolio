@@ -7,6 +7,7 @@ Personal portfolio site covering experience, education, and projects. Contact de
 ## Pages
 
 - [Home](https://www.jakeoreilly.dev/): Experience, education, and projects.
+- [Resume](https://www.jakeoreilly.dev/resume): Resume viewer, with a PDF download at https://www.jakeoreilly.dev/jake-oreilly-resume.pdf.
 - [Contact](https://www.jakeoreilly.dev/contact): Get in touch.
 
 ## Links

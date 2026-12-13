@@ -1,7 +1,7 @@
+import { Link } from "react-router-dom";
 import { Typewriter } from "./Typewriter";
 import { PortraitLight } from "./PortraitLight";
 import { FileTextIcon, GitHubIcon, LinkedInIcon } from "./icons";
-import { RESUME_URL } from "../data/links";
 
 const GITHUB_URL = "https://github.com/jakeoreillyy";
 const LINKEDIN_URL = "https://www.linkedin.com/in/jake-o-reilly";
@@ -32,10 +32,10 @@ export function Hero() {
               <LinkedInIcon size={16} />
               LinkedIn
             </a>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={socialLink}>
+            <Link to="/resume" className={socialLink}>
               <FileTextIcon size={16} />
               Resume
-            </a>
+            </Link>
           </div>
         </div>
 

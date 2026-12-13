@@ -50,6 +50,33 @@ export function MailIcon(props: IconProps) {
   );
 }
 
+export function PlusIcon(props: IconProps) {
+  return (
+    <Outline {...props}>
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </Outline>
+  );
+}
+
+export function MinusIcon(props: IconProps) {
+  return (
+    <Outline {...props}>
+      <path d="M5 12h14" />
+    </Outline>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <Outline {...props}>
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M12 15V3" />
+    </Outline>
+  );
+}
+
 export function FileTextIcon(props: IconProps) {
   return (
     <Outline {...props}>

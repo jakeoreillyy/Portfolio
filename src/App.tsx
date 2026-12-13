@@ -7,6 +7,7 @@ import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
+import Resume from "./pages/Resume";
 
 function setMetaContent(selector: string, content: string) {
   document.querySelector<HTMLMetaElement>(selector)?.setAttribute("content", content);
@@ -68,6 +69,7 @@ export function AppRoutes() {
       <main className="min-h-svh">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/resume" element={<Resume />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

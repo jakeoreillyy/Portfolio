@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { MailIcon } from "./icons";
-import { RESUME_URL } from "../data/links";
 
 type NavLink = { href: string; label: string };
 
@@ -13,7 +12,7 @@ const connectLinks: NavLink[] = [
   { href: "https://github.com/jakeoreillyy", label: "GitHub" },
   { href: "https://www.linkedin.com/in/jake-o-reilly", label: "LinkedIn" },
   { href: "https://x.com/jakeorei", label: "X" },
-  { href: RESUME_URL, label: "Resume" },
+  { href: "/resume", label: "Resume" },
 ];
 
 const linkClass = "text-sm text-muted transition-colors hover:text-accent";

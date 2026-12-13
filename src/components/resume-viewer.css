@@ -1,0 +1,73 @@
+/* The slice of pdf.js's text-layer styling the viewer needs: an invisible,
+   selectable layer of spans laid over the canvas. pdf.js positions each span
+   with custom properties (--font-height, --scale-x, --rotate) and sizes it
+   from --total-scale-factor, which the page element sets. */
+.resume-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  forced-color-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.resume-text-layer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.resume-text-layer > :not(.markedContent),
+.resume-text-layer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.resume-text-layer .markedContent {
+  display: contents;
+}
+
+/* The site's selection colour is white, which vanishes on the white page. */
+.resume-text-layer ::selection {
+  background: rgb(0 90 255 / 0.3);
+  color: transparent;
+}
+
+/* Always-visible, site-coloured scrollbars on the frame once it is zoomed. */
+.resume-frame::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.resume-frame::-webkit-scrollbar-track,
+.resume-frame::-webkit-scrollbar-corner {
+  background: var(--color-surface);
+}
+
+.resume-frame::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border: 2px solid var(--color-surface);
+  border-radius: 999px;
+}
+
+.resume-frame::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .resume-frame {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted) var(--color-surface);
+  }
+}

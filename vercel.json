@@ -5,6 +5,10 @@
       "destination": "/contact/index.html"
     },
     {
+      "source": "/resume",
+      "destination": "/resume/index.html"
+    },
+    {
       "source": "/((?!api/|robots\\.txt|sitemap\\.xml|llms\\.txt|googlee545b6f12b0c78e9\\.html).*)",
       "destination": "/index.html"
     }

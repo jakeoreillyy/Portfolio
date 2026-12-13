@@ -14,31 +14,31 @@ const jobs: Job[] = [
     role: "Software Development Engineer Intern",
     org: "Amazon Web Services",
     date: "Incoming Feb 2027",
-    description: "Serverless cloud computing and infrastructure on the AWS Lambda team.",
+    description: "Serverless cloud infrastructure on the AWS Lambda team.",
   },
   {
     role: "Software Engineer Intern",
     org: "Speed-Deed",
     date: "Jun 2026 - Oct 2026",
-    description: "Building a pre-sale property and conveyancing platform for the Irish market.",
+    description: "Built a pre-sale property and conveyancing platform for the Irish market.",
   },
   {
     role: "Algorithms Workshop Participant",
     org: "Google",
     date: "Jul 2026 - Aug 2026",
-    description: "Technical programme on algorithmic problem-solving.",
+    description: "Technical programme focused on competitive algorithms and problem-solving.",
   },
   {
     role: "Founder Programme Participant",
     org: "Hatch105",
     date: "May 2026",
-    description: "Founder accelerator turning technical ideas into viable products.",
+    description: "Founder accelerator. Built ClearStep, an AI-powered analytics tool for online stores.",
   },
   {
     role: "SWE Insight Programme",
     org: "Bank of America",
     date: "Apr 2026",
-    description: "Building secure financial applications.",
+    description: "Built secure financial software for a banking application, placing 1st of 4 teams.",
   },
 ];
 

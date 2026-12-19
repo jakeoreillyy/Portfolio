@@ -11,6 +11,19 @@
       content="Jake O'Reilly, software engineer based in Dublin, Ireland. Explore projects, work experience, and education, or get in touch directly."
     />
     <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Applies a saved light choice before first paint so it never flashes dark.
+         Everyone else gets dark, whatever their system setting. -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            document.documentElement.dataset.theme = "light";
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f8f3e8");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="robots" content="noimageindex" />
     <link rel="canonical" href="https://www.jakeoreilly.dev/" />
     <link rel="icon" type="image/png" href="/favicon.png?v=3" />
@@ -71,6 +84,23 @@
     <title>Jake O'Reilly | Software Engineer in Dublin, Ireland</title>
   </head>
   <body>
+    <!-- Tone curve for the ASCII portraits in light mode; see .ascii-art. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <filter id="ascii-tone" color-interpolation-filters="sRGB">
+        <!-- 1) lift faint glyphs, topping white out at 0.88; 2) black -> cream (#f8f3e8),
+             white -> warm brown ink (softer than the table's dark end, given step 1). -->
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="0.88" exponent="0.5" offset="0" />
+          <feFuncG type="gamma" amplitude="0.88" exponent="0.5" offset="0" />
+          <feFuncB type="gamma" amplitude="0.88" exponent="0.5" offset="0" />
+        </feComponentTransfer>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.973 0.16" />
+          <feFuncG type="table" tableValues="0.953 0.125" />
+          <feFuncB type="table" tableValues="0.910 0.09" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

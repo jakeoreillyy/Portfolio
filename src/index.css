@@ -29,6 +29,39 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme: warm cream ground, brown-black ink and one terracotta-orange
+   accent, read off YC's Startup School page. Only the variables change, so
+   every component picks it up through the existing tokens. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #f8f3e8;
+  --color-surface: #f1e9d8;
+  --color-line: #e0d6c2;
+  --color-line-strong: #cec3ab;
+  --color-line-bright: #a99d85;
+  --color-raised: #ece3d0;
+  --color-foreground: #33291b;
+  --color-muted: #695b47;
+  --color-faint: #736450;
+  --color-accent: #b8420e;
+  --color-danger: #a31d14;
+  --color-code-key: #2e5bd8;
+  --color-code-string: #3f7a1c;
+  --color-code-text: #343b58;
+}
+
+/* The ASCII portraits are white on black. #ascii-tone lifts the faint glyphs
+   (the grey shading on the neck and shirt), then maps black to the page cream
+   and white to warm brown ink, so the portrait sits on the page at any size and
+   inside the translucent nav. The hero's glow canvas carries the class too. */
+:root[data-theme="light"] .ascii-art {
+  filter: url(#ascii-tone);
+}
+
 @layer base {
   body {
     @apply bg-background font-sans text-foreground antialiased;

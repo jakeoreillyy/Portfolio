@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { MailIcon } from "./icons";
+import { ThemeToggle } from "./ThemeToggle";
 import { accentButton } from "../lib/styles";
 import { lenisRef } from "../lib/useLenis";
 
@@ -69,11 +70,12 @@ export function Nav() {
             alt="ASCII art portrait of Jake O'Reilly"
             width={28}
             height={28}
-            className="size-7 rounded-full border border-line"
+            className="ascii-art size-7 rounded-full border border-line"
           />
           Jake O'Reilly
         </Link>
         <div className="hidden items-center gap-5 min-[480px]:flex">
+          <ThemeToggle />
           {pageLinks.map(({ to, label }) => (
             <NavLink
               key={to}
@@ -96,31 +98,34 @@ export function Nav() {
             Contact
           </Link>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpenPath(open ? null : location.pathname)}
-          aria-expanded={open}
-          aria-label="Toggle menu"
-          className="-mr-1 p-1 text-muted transition-colors hover:text-foreground min-[480px]:hidden"
-        >
-          <span className="relative block h-4 w-5" aria-hidden="true">
-            <span
-              className={`${barLine} top-0 transition-transform duration-300 ${
-                open ? "translate-y-[7px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`${barLine} top-1/2 -translate-y-1/2 transition-opacity duration-300 ${
-                open ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`${barLine} bottom-0 transition-transform duration-300 ${
-                open ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-1 min-[480px]:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpenPath(open ? null : location.pathname)}
+            aria-expanded={open}
+            aria-label="Toggle menu"
+            className="-mr-1 p-1 text-muted transition-colors hover:text-foreground"
+          >
+            <span className="relative block h-4 w-5" aria-hidden="true">
+              <span
+                className={`${barLine} top-0 transition-transform duration-300 ${
+                  open ? "translate-y-[7px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`${barLine} top-1/2 -translate-y-1/2 transition-opacity duration-300 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`${barLine} bottom-0 transition-transform duration-300 ${
+                  open ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </nav>
       {/* `inert` while collapsed keeps the panel out of both the tab order and
           the accessibility tree, so screen readers don't read a second nav. */}

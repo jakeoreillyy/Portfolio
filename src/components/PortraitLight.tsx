@@ -56,9 +56,9 @@ export function PortraitLight({ src }: { src: string }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const ink =
-      getComputedStyle(document.documentElement).getPropertyValue("--color-foreground").trim() ||
-      "#f2f2f2";
+    // Drawn white on black like the source art; in light mode the .ascii-art
+    // filter inverts it along with the image.
+    const ink = "#f2f2f2";
 
     let size = 0;
     let cols = 0;
@@ -229,7 +229,7 @@ export function PortraitLight({ src }: { src: string }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full"
+      className="ascii-art pointer-events-none absolute inset-0 size-full"
     />
   );
 }

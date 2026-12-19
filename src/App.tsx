@@ -34,6 +34,33 @@ function RouteMeta() {
   return null;
 }
 
+// While the tab is in the background, swap the title for a nudge, then put the
+// real one back as soon as the visitor returns.
+const AWAY_TITLE = "Still here 👀";
+
+function AwayTitle() {
+  useEffect(() => {
+    let realTitle = document.title;
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        realTitle = document.title;
+        document.title = AWAY_TITLE;
+      } else {
+        document.title = realTitle;
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (document.title === AWAY_TITLE) document.title = realTitle;
+    };
+  }, []);
+
+  return null;
+}
+
 // Start each page at the top when switching routes.
 function ScrollReset() {
   const { pathname } = useLocation();
@@ -62,6 +89,7 @@ export function AppRoutes() {
   return (
     <>
       <RouteMeta />
+      <AwayTitle />
       <ScrollReset />
       <Nav />
       {/* At least a full screen tall, so on short pages the footer waits

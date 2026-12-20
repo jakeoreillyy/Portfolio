@@ -47,7 +47,7 @@ export function Hero() {
               width={640}
               height={640}
               fetchPriority="high"
-              className="h-full w-full object-cover object-center"
+              className="ascii-art h-full w-full object-cover object-center"
             />
             <PortraitLight src="/ascii-pfp.webp" />
           </div>

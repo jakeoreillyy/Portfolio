@@ -36,7 +36,7 @@ function RouteMeta() {
 
 // While the tab is in the background, swap the title for a nudge, then put the
 // real one back as soon as the visitor returns.
-const AWAY_TITLE = "Still here 👀";
+const AWAY_TITLE = "👋 Come back";
 
 function AwayTitle() {
   useEffect(() => {

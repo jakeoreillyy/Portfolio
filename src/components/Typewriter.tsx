@@ -41,17 +41,13 @@ export function Typewriter() {
 
   return (
     <span className="font-mono">
-      {/* Decorative shell prompt in the Tokyo Night palette, deliberately the one
-          splash of colour left on the site. */}
+      {/* Decorative shell prompt: a blue prompt with the typed line in orange, the
+          same in both themes and deliberately the one splash of colour left on
+          the site. */}
       {/* Only the prompt itself is unbreakable: below ~334px the typed line wraps
           underneath it rather than pushing the page into a sideways scroll. */}
       <span aria-hidden="true">
-        <span className="whitespace-nowrap">
-          <span className="text-code-string">jake@portfolio</span>
-          <span className="text-code-text">:</span>
-          <span className="text-code-key">~</span>
-          <span className="text-code-text">$</span>
-        </span>{" "}
+        <span className="whitespace-nowrap text-code-prompt">jake@portfolio:~$</span>{" "}
         <span className="inline-block min-w-[25ch] text-left align-bottom text-code-text">
           {reduced ? words[0] : text}
           <span className="caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] bg-code-text" />

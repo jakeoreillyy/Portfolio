@@ -13,15 +13,14 @@
   --color-faint: #757575; /* 4.56:1 on black, AA for the small meta text */
   /* The accent is the top tier of the neutral ramp, not a hue. */
   --color-accent: #ffffff;
-  /* The one semantic hue: form validation errors. Tokyo Night's red, so it
-     stays inside the palette the hero shell prompt already uses. */
+  /* The one semantic hue: form validation errors. */
   --color-danger: #f7768e;
 
-  /* Tokyo Night, for the hero shell prompt. Along with the brand marks these
-     are the only hues left on the site. */
-  --color-code-key: #7aa2f7;
-  --color-code-string: #9ece6a;
-  --color-code-text: #c0caf5;
+  /* The hero shell prompt: blue prompt, orange typed line. Fixed values, the
+     same in both themes. Along with the brand marks these are the only hues
+     left on the site. */
+  --color-code-prompt: #2563eb;
+  --color-code-text: #ea580c;
 
   /* Archivo carries the display type; Inter the body; mono is meta/data only. */
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -49,9 +48,6 @@
   --color-faint: #736450;
   --color-accent: #b8420e;
   --color-danger: #a31d14;
-  --color-code-key: #2e5bd8;
-  --color-code-string: #3f7a1c;
-  --color-code-text: #343b58;
 }
 
 /* The ASCII portraits are white on black. #ascii-tone lifts the faint glyphs

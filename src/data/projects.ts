@@ -69,8 +69,8 @@ export const projects: Project[] = [
       {
         src: "/threadbase.webp",
         alt: "ThreadBase, forum threads flowing into a Postgres database",
-        width: 1535,
-        height: 1024,
+        width: 1521,
+        height: 1010,
       },
     ],
   },
@@ -86,8 +86,8 @@ export const projects: Project[] = [
       {
         src: "/ranker.webp",
         alt: "InnoRank, a scored startup leaderboard judged by an LLM",
-        width: 1534,
-        height: 1150,
+        width: 1516,
+        height: 1132,
       },
     ],
   },

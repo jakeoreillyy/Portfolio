@@ -99,8 +99,10 @@ try {
   // route can't be added to the site and silently miss being prerendered.
   const { ROUTES } = await vite.ssrLoadModule("/src/lib/routeMeta.ts");
 
-  for (const route of ROUTES) {
+  // "/404" matches no route, so it renders the not-found page.
+  for (const route of [...ROUTES, "/404"]) {
     const { html: body, meta, url } = render(route);
+    const notFound = route === "/404";
 
     // Rendering goes through Vite's dev loader, which resolves asset imports
     // to dev-only URLs (/src/…, /@fs/…) that 404 in the built output. Nothing
@@ -110,10 +112,16 @@ try {
       throw new Error(`prerender: ${route} markup has dev URLs, not built asset paths`);
     }
 
-    const doc = applyRoute(template, body, meta, url);
+    let doc = applyRoute(template, body, meta, url);
+    // The error page has no address of its own and shouldn't be indexed.
+    if (notFound) {
+      doc = mustReplace(doc, /<link[^>]*rel="canonical"[^>]*>/, () => "");
+      doc = setMetaContent(doc, 'name="robots"', "noindex, noimageindex");
+    }
 
-    const outPath =
-      route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route, "index.html");
+    // Vercel serves dist/404.html, with a 404 status, for any unmatched path.
+    const file = notFound ? "404.html" : path.join(route, "index.html");
+    const outPath = path.join(distDir, file);
     await mkdir(path.dirname(outPath), { recursive: true });
     await writeFile(outPath, doc);
     console.log(`Prerendered ${route} -> ${path.relative(distDir, outPath)}`);

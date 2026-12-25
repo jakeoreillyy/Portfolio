@@ -50,7 +50,14 @@ export function normalizePath(pathname: string) {
   return pathname.replace(/(.)\/+$/, "$1");
 }
 
-// Unknown paths fall back to the home metadata (the client redirects them to /).
+// Unknown paths show the not-found page. Vercel serves it from dist/404.html.
+const NOT_FOUND_META: RouteMeta = {
+  title: "Page not found | Jake O'Reilly",
+  description: "There is nothing at this address on jakeoreilly.dev.",
+  ogTitle: "Page not found | Jake O'Reilly",
+  ogDescription: "There is nothing at this address on jakeoreilly.dev.",
+};
+
 export function metaForPath(pathname: string): RouteMeta {
-  return ROUTE_META[normalizePath(pathname)] ?? ROUTE_META["/"];
+  return ROUTE_META[normalizePath(pathname)] ?? NOT_FOUND_META;
 }
